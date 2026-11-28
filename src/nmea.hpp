@@ -1,6 +1,7 @@
 #pragma once
 #include "nmea.hpp"
 #include <cstdint>
+#include <numeric>
 #include <string_view>
 
 namespace nmea {
@@ -62,10 +63,12 @@ struct Nmea {
 
   static constexpr std::uint8_t
   compute_checksum(std::string_view payload) noexcept {
-    std::uint8_t checksum = 0;
-    for (char character : payload)
-      checksum ^= static_cast<std::uint8_t>(character);
-    return checksum;
+    return std::accumulate(payload.begin(), payload.end(), std::uint8_t{0},
+                           [](std::uint8_t checksum, char character) {
+                             return static_cast<std::uint8_t>(
+                                 checksum ^
+                                 static_cast<std::uint8_t>(character));
+                           });
   }
 };
 } // namespace nmea
