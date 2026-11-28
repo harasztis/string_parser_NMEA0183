@@ -8,3 +8,16 @@ This repository is using AI, however I focusd these activities on the infrastruc
 ```sh
 make build-run  # Build and run
 ```
+
+# Windows GPS race demo
+
+Run `make windows-demo` from the dev container to cross-compile the standalone
+Windows GUI. Copy the generated `build/windows-demo` folder to Windows and run
+`NMEA_Race_Demo.exe`. The dev container includes the MinGW-w64 cross-compiler;
+the Windows executable does not require Python or a separate runtime.
+
+Controls: **WASD** or **arrow keys** to drive, **G** to toggle GPS noise,
+**H** to introduce checksum interference, **J** to simulate a bad cable, and
+**Space** to reset the car. Valid fixes are green; checksum failures are red.
+
+Or just download the already existing demo from Tools/windows_demo/NMEA_Race_Demo.exe
