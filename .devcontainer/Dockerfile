@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gdb valgrind \
     clang clang-format clang-tidy cppcheck \
     libgtest-dev \
+    g++-mingw-w64-x86-64 \
     bash-completion git ca-certificates less \
  && rm -rf /var/lib/apt/lists/*
 

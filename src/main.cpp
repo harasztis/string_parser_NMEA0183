@@ -10,4 +10,4 @@ static_assert(nmea::Nmea::validate_nmea_line(
                   "4,230394,003.1,W*6A")
                   .status == nmea::Status::Valid);
 
-int main() { std::cout << "Hello world!\n"; }
+int main() {}
